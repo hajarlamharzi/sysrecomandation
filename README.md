@@ -1,70 +1,70 @@
 # Learning Recsys Lab
 
-Laboratoire p?dagogique de recommandation pour ressources d'apprentissage (vid?os, documents, liens).
+Laboratoire pédagogique de recommandation pour ressources d'apprentissage (vidéos, documents, liens).
 
 L'application permet de :
-- explorer un catalogue de ressources p?dagogiques ;
-- recommander des ressources avec plusieurs familles d'algorithmes (chapitres 2 ? 7) ;
-- comparer les m?thodes dans une interface d'administration/laboratoire ;
-- suivre les interactions apprenant (ouverture, progression vid?o, feedback) ;
-- ?valuer les recommandations hors ligne sur des donn?es de d?monstration.
+- explorer un catalogue de ressources pédagogiques ;
+- recommander des ressources avec plusieurs familles d'algorithmes (chapitres 2 à 7) ;
+- comparer les méthodes dans une interface d'administration/laboratoire ;
+- suivre les interactions apprenant (ouverture, progression vidéo, feedback) ;
+- évaluer les recommandations hors ligne sur des données de démonstration.
 
-> Version actuelle : **v0.5** (pilotage p?dagogique / d?mo locale).
+> Version actuelle : **v0.5** (pilotage pédagogique / démo locale).
 
 ---
 
 ## Sommaire
 
-- [Fonctionnalit?s](#fonctionnalit?s)
+- [Fonctionnalités](#fonctionnalités)
 - [Architecture](#architecture)
 - [Stack technique](#stack-technique)
 - [Structure du projet](#structure-du-projet)
-- [Pr?requis](#pr?requis)
+- [Prérequis](#prérequis)
 - [Installation](#installation)
-- [Configuration (variables d?environnement)](#configuration-variables-denvironnement)
-- [Lancer l?application](#lancer-lapplication)
-- [Comptes de d?monstration](#comptes-de-d?monstration)
-- [Utilisation (parcours d?mo)](#utilisation-parcours-d?mo)
+- [Configuration (variables d'environnement)](#configuration-variables-denvironnement)
+- [Lancer l'application](#lancer-lapplication)
+- [Comptes de démonstration](#comptes-de-démonstration)
+- [Utilisation (parcours démo)](#utilisation-parcours-démo)
 - [Algorithmes de recommandation](#algorithmes-de-recommandation)
-- [?valuation hors ligne](#?valuation-hors-ligne)
-- [Pr?paration des mod?les (optionnel)](#pr?paration-des-mod?les-optionnel)
+- [Évaluation hors ligne](#évaluation-hors-ligne)
+- [Préparation des modèles (optionnel)](#préparation-des-modèles-optionnel)
 - [Tests et build](#tests-et-build)
-- [API (aper?u)](#api-aper?u)
-- [Donn?es, stockage et confidentialit?](#donn?es-stockage-et-confidentialit?)
+- [API (aperçu)](#api-aperçu)
+- [Données, stockage et confidentialité](#données-stockage-et-confidentialité)
 - [Limites connues](#limites-connues)
 - [Documentation](#documentation)
 
 ---
 
-## Fonctionnalit?s
+## Fonctionnalités
 
-### C?t? apprenant (d?mo)
-- Connexion / d?connexion (session persistante c?t? navigateur).
+### Côté apprenant (démo)
+- Connexion / déconnexion (session persistante côté navigateur).
 - Consultation du catalogue de ressources (recherche, filtre par type, filtre par cours).
-- Affichage des recommandations personnalis?es ("Pour vous").
-- Choix de la m?thode de recommandation (m?thodes compatibles catalogue r?el).
-- Page **Algorithmes** d?di?e (explication p?dagogique : formule, ?tapes, entr?es, limites, essai).
-- Ouverture d'une ressource (vid?o / document / lien) avec suivi d'acc?s.
-- Suivi de progression vid?o (sessions, ?v?nements, temps de lecture).
+- Affichage des recommandations personnalisées ("Pour vous").
+- Choix de la méthode de recommandation (méthodes compatibles catalogue réel).
+- Page **Algorithmes** dédiée (explication pédagogique : formule, étapes, entrées, limites, essai).
+- Ouverture d'une ressource (vidéo / document / lien) avec suivi d'accès.
+- Suivi de progression vidéo (sessions, événements, temps de lecture).
 - Feedback sur les ressources (note / signal explicite).
-- Mise ? jour des centres d?int?r?t du profil.
+- Mise à jour des centres d'intérêt du profil.
 
-### C?t? administration
+### Côté administration
 - Tableau de bord admin (contenus, comptes, interactions, algorithmes).
-- Gestion des cours (cr?ation, ?dition, archivage/suppression logique).
-- Gestion des ressources (cr?ation, ?dition, m?tadonn?es, visibilit?).
+- Gestion des cours (création, édition, archivage/suppression logique).
+- Gestion des ressources (création, édition, métadonnées, visibilité).
 - Gestion des comptes / participants.
 - Consultation des interactions et indicateurs.
-- Laboratoire **Algorithmes** (catalogue complet, d?tails, param?tres, aper?u/recommandation de test, comparaison, code source).
-- ?valuation hors ligne (m?triques de ranking).
-- Pr?paration du mod?le s?mantique (si d?pendances install?es) et pr?paration des mod?les entra?n?s (d?mo).
+- Laboratoire **Algorithmes** (catalogue complet, détails, paramètres, aperçu/recommandation de test, comparaison, code source).
+- Évaluation hors ligne (métriques de ranking).
+- Préparation du modèle sémantique (si dépendances installées) et préparation des modèles entraînés (démo).
 
 ### Recommandation (moteur)
-- 28 m?thodes expos?es dans le registre (dont m?thodes r?elles catalogue, m?thodes de simulation, m?thodes entra?n?es d?mo).
+- 28 méthodes exposées dans le registre (dont méthodes réelles catalogue, méthodes de simulation, méthodes entraînées démo).
 - Familles couvertes : baselines, contenu, filtrage, kNN, factorisation matricielle, bandits, learning-to-rank, hybride.
-- Chapitres p?dagogiques 2 ? 7 couverts.
-- Fallback explicite (ex. popularit?) selon les cas (profil vide, mod?le absent, etc.).
-- M?thodes s?mantiques marqu?es indisponibles tant que les d?pendances/mod?le ne sont pas install?s.
+- Chapitres pédagogiques 2 à 7 couverts.
+- Fallback explicite (ex. popularité) selon les cas (profil vide, modèle absent, etc.).
+- Méthodes sémantiques marquées indisponibles tant que les dépendances/modèle ne sont pas installés.
 
 ---
 
@@ -73,17 +73,17 @@ L'application permet de :
 Le projet est une application web full-stack :
 
 - **Frontend** (React + Vite + TypeScript) : interface apprenant + interface admin.
-- **Backend** (FastAPI + SQLAlchemy) : API REST, authentification, catalogue, tracking, recommandation, ?valuation, admin.
-- **Base de donn?es** : SQLite en local (par d?faut) via SQLAlchemy.
-- **Stockage fichiers** : stockage local (et support S3-compatible pr?vu c?t? code).
+- **Backend** (FastAPI + SQLAlchemy) : API REST, authentification, catalogue, tracking, recommandation, évaluation, admin.
+- **Base de données** : SQLite en local (par défaut) via SQLAlchemy.
+- **Stockage fichiers** : stockage local (et support S3-compatible prévu côté code).
 
-### Flux simplifi?
+### Flux simplifié
 
 1. L'utilisateur se connecte (`/auth/login`) et le frontend stocke le token.
 2. Le frontend charge le profil (`/me`), le catalogue (`/resources`, `/courses`) et les algorithmes (`/algorithms`).
 3. Le frontend demande des recommandations (`/recommendations?...`) pour la vue "Pour vous".
-4. Les interactions (ouverture, feedback, ?v?nements vid?o) sont envoy?es au backend.
-5. L'admin consulte le laboratoire d'algorithmes et lance des aper?us/?valuations via les endpoints admin.
+4. Les interactions (ouverture, feedback, événements vidéo) sont envoyées au backend.
+5. L'admin consulte le laboratoire d'algorithmes et lance des aperçus/évaluations via les endpoints admin.
 
 ---
 
@@ -104,10 +104,10 @@ Le projet est une application web full-stack :
 - Vite
 - CSS (styles projet)
 
-### Donn?es / ML (selon m?thodes)
-- NumPy / scikit-learn (selon environnement / m?thodes)
-- Mod?les entra?n?s sauvegard?s localement (d?mo)
-- M?thodes s?mantiques optionnelles (`sentence-transformers` non install? par d?faut)
+### Données / ML (selon méthodes)
+- NumPy / scikit-learn (selon environnement / méthodes)
+- Modèles entraînés sauvegardés localement (démo)
+- Méthodes sémantiques optionnelles (`sentence-transformers` non installé par défaut)
 
 ---
 
@@ -115,47 +115,47 @@ Le projet est une application web full-stack :
 
 ```text
 .
-??? backend/
-?   ??? app/
-?   ?   ??? main.py                 # App FastAPI, auth, routes principales
-?   ?   ??? recommender_routes.py   # Routes algorithmes/recommandations/admin
-?   ?   ??? db.py                   # Mod?les SQLAlchemy / session DB
-?   ?   ??? seed.py                 # Donn?es de d?mo (seed)
-?   ?   ??? recommenders/           # Algorithmes, registre, service, ?valuation
-?   ?   ?   ??? registry.py         # Catalogue des 28 algorithmes
-?   ?   ?   ??? service.py          # Orchestration recommandation
-?   ?   ?   ??? evaluation.py       # ?valuation hors ligne
-?   ?   ?   ??? rules.py            # Filtrage (r?gles / unseen_popularity)
-?   ?   ?   ??? ...                 # content, knn, mf, bandits, ltr, hybrid, etc.
-?   ?   ??? analytics.py            # Agr?gations analytics
-?   ?   ??? metrics.py              # Calculs m?triques
-?   ?   ??? train_models.py         # Pr?paration/entra?nement des mod?les d?mo
-?   ??? tests/                      # Tests pytest
-?   ??? demo_media/                 # M?dias de d?mo servis localement
-?   ??? scripts/                    # Scripts utilitaires (smoke/e2e)
-??? frontend/
-?   ??? src/
-?   ?   ??? main.tsx                # App principale (accueil, catalogue, reco)
-?   ?   ??? Admin.tsx               # Interface admin
-?   ?   ??? Algorithms.tsx          # Page laboratoire algorithmes
-?   ?   ??? api.ts                  # Client API + gestion token
-?   ??? vite.config.ts              # Proxy dev (/api, /demo-media, /storage)
-?   ??? package.json
-??? docs/
-?   ??? ALGORITHMS.md               # Catalogue des algorithmes
-?   ??? DEMO.md                     # Script de d?mo / v?rification
-?   ??? ...
-??? compose.yaml                    # Docker compose (si utilis?)
-??? pyproject.toml                  # D?pendances/config Python
-??? README.md
+├── backend/
+│   ├── app/
+│   │   ├── main.py                 # App FastAPI, auth, routes principales
+│   │   ├── recommender_routes.py   # Routes algorithmes/recommandations/admin
+│   │   ├── db.py                   # Modèles SQLAlchemy / session DB
+│   │   ├── seed.py                 # Données de démo (seed)
+│   │   ├── recommenders/           # Algorithmes, registre, service, évaluation
+│   │   │   ├── registry.py         # Catalogue des 28 algorithmes
+│   │   │   ├── service.py          # Orchestration recommandation
+│   │   │   ├── evaluation.py       # Évaluation hors ligne
+│   │   │   ├── rules.py            # Filtrage (règles / unseen_popularity)
+│   │   │   └── ...                 # content, knn, mf, bandits, ltr, hybrid, etc.
+│   │   ├── analytics.py            # Agrégations analytics
+│   │   ├── metrics.py              # Calculs métriques
+│   │   └── train_models.py         # Préparation/entraînement des modèles démo
+│   ├── tests/                      # Tests pytest
+│   ├── demo_media/                 # Médias de démo servis localement
+│   └── scripts/                    # Scripts utilitaires (smoke/e2e)
+├── frontend/
+│   ├── src/
+│   │   ├── main.tsx                # App principale (accueil, catalogue, reco)
+│   │   ├── Admin.tsx               # Interface admin
+│   │   ├── Algorithms.tsx          # Page laboratoire algorithmes
+│   │   └── api.ts                  # Client API + gestion token
+│   ├── vite.config.ts              # Proxy dev (/api, /demo-media, /storage)
+│   └── package.json
+├── docs/
+│   ├── ALGORITHMS.md               # Catalogue des algorithmes
+│   ├── DEMO.md                     # Script de démo / vérification
+│   └── ...
+├── compose.yaml                    # Docker compose (si utilisé)
+├── pyproject.toml                  # Dépendances/config Python
+└── README.md
 ```
 
 ---
 
-## Pr?requis
+## Prérequis
 
-- **Python** 3.12+ (recommand?)
-- **Node.js** 18+ (ou version r?cente compatible Vite)
+- **Python** 3.12+ (recommandé)
+- **Node.js** 18+ (ou version récente compatible Vite)
 - **npm**
 - (Optionnel) Git
 
@@ -163,7 +163,7 @@ Le projet est une application web full-stack :
 
 ## Installation
 
-### 1) Cloner le d?p?t
+### 1) Cloner le dépôt
 
 ```bash
 git clone https://github.com/hajarlamharzi/sysrecomandation.git
@@ -197,20 +197,20 @@ npm install
 
 ---
 
-## Configuration (variables d?environnement)
+## Configuration (variables d'environnement)
 
-Le backend lit ses param?tres via variables d?environnement (pr?fixe `APP_`) et certaines variables utilis?es au d?marrage.
+Le backend lit ses paramètres via variables d'environnement (préfixe `APP_`) et certaines variables utilisées au démarrage.
 
-### Variables utiles (d?mo locale)
+### Variables utiles (démo locale)
 
-- `APP_SECRET_KEY` : cl? secr?te JWT (? changer hors d?mo)
-- `APP_DATABASE_URL` : URL SQLAlchemy (par d?faut SQLite locale)
-- `APP_STORAGE_BACKEND` : `local` (par d?faut) ou `s3`
+- `APP_SECRET_KEY` : clé secrète JWT (à changer hors démo)
+- `APP_DATABASE_URL` : URL SQLAlchemy (par défaut SQLite locale)
+- `APP_STORAGE_BACKEND` : `local` (par défaut) ou `s3`
 - `APP_LOCAL_STORAGE_PATH` : dossier de stockage local
 - `APP_PUBLIC_BASE_URL` : URL publique backend (utile pour liens absolus)
-- `APP_DEMO_EMAIL` / `APP_DEMO_PASSWORD` : compte d?mo apprenant (seed)
+- `APP_DEMO_EMAIL` / `APP_DEMO_PASSWORD` : compte démo apprenant (seed)
 - `APP_ADMIN_EMAIL` / `APP_ADMIN_PASSWORD` : compte admin (seed)
-- `APP_CORS_ORIGINS` : origines CORS autoris?es
+- `APP_CORS_ORIGINS` : origines CORS autorisées
 
 Exemple (PowerShell, session courante) :
 
@@ -224,15 +224,15 @@ $env:APP_ADMIN_EMAIL="admin@example.com"
 $env:APP_ADMIN_PASSWORD="change-this-admin-password"
 ```
 
-> En pratique, le projet peut aussi ?tre lanc? en d?finissant `DEMO_*` / `ADMIN_*` dans la commande de d?marrage selon votre workflow local.
+> En pratique, le projet peut aussi être lancé en définissant `DEMO_*` / `ADMIN_*` dans la commande de démarrage selon votre workflow local.
 
 ---
 
-## Lancer l?application
+## Lancer l'application
 
-### Option A ? Lancement local (recommand? pour d?veloppement)
+### Option A — Lancement local (recommandé pour développement)
 
-#### 1. D?marrer le backend
+#### 1. Démarrer le backend
 
 Depuis le dossier `backend/` :
 
@@ -247,7 +247,7 @@ $env:PYTHONIOENCODING="utf-8"
 
 Backend disponible sur : `http://127.0.0.1:8000`
 
-#### 2. D?marrer le frontend
+#### 2. Démarrer le frontend
 
 Depuis le dossier `frontend/` :
 
@@ -257,11 +257,11 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 Frontend disponible sur : `http://127.0.0.1:5173`
 
-> Le proxy Vite redirige `/api`, `/demo-media` et `/storage` vers le backend en d?veloppement.
+> Le proxy Vite redirige `/api`, `/demo-media` et `/storage` vers le backend en développement.
 
-### Option B ? Docker Compose
+### Option B — Docker Compose
 
-Un fichier `compose.yaml` est pr?sent. Selon votre environnement, adaptez les variables et volumes avant ex?cution.
+Un fichier `compose.yaml` est présent. Selon votre environnement, adaptez les variables et volumes avant exécution.
 
 ```bash
 docker compose up --build
@@ -269,82 +269,82 @@ docker compose up --build
 
 ---
 
-## Comptes de d?monstration
+## Comptes de démonstration
 
-Comptes seed?s (d?mo locale) :
+Comptes seedés (démo locale) :
 
 - **Admin**
   - Email : `admin@example.com`
   - Mot de passe : `change-this-admin-password`
-- **Apprenant (d?mo)**
+- **Apprenant (démo)**
   - Email : `demo@example.com`
   - Mot de passe : `change-this-demo-password`
 
-> Changez ces identifiants/mots de passe pour tout usage hors d?mo locale.
+> Changez ces identifiants/mots de passe pour tout usage hors démo locale.
 
 ---
 
-## Utilisation (parcours d?mo)
+## Utilisation (parcours démo)
 
 ### Parcours apprenant
 1. Ouvrir `http://127.0.0.1:5173/`
-2. Se connecter avec le compte d?mo
+2. Se connecter avec le compte démo
 3. Explorer le catalogue (recherche / filtres)
 4. Consulter la section **"Pour vous"**
-5. Changer la m?thode de recommandation
-6. Ouvrir une ressource (vid?o/document)
+5. Changer la méthode de recommandation
+6. Ouvrir une ressource (vidéo/document)
 7. Ouvrir la page **Algorithmes** (menu gauche) pour voir les explications
 
 ### Parcours admin
 1. Se connecter avec le compte admin
 2. Ouvrir **Administration**
-3. Onglet **Contenus et comptes** : g?rer cours/ressources/comptes
-4. Onglet **Interactions** : consulter l'activit?
-5. Onglet **Algorithmes** : explorer le catalogue, lancer un essai, comparer les m?thodes, voir l'?valuation
+3. Onglet **Contenus et comptes** : gérer cours/ressources/comptes
+4. Onglet **Interactions** : consulter l'activité
+5. Onglet **Algorithmes** : explorer le catalogue, lancer un essai, comparer les méthodes, voir l'évaluation
 
 ---
 
 ## Algorithmes de recommandation
 
-Le registre expose **28 algorithmes** (v0.5), organis?s par familles :
+Le registre expose **28 algorithmes** (v0.5), organisés par familles :
 
-- **Baselines** : popularit?, tendance, co-visitation, etc.
-- **Contenu** : TF-IDF, similarit? contenu, profil utilisateur, MMR, etc.
+- **Baselines** : popularité, tendance, co-visitation, etc.
+- **Contenu** : TF-IDF, similarité contenu, profil utilisateur, MMR, etc.
 - **Filtrage** : `rule_profile`, `unseen_popularity`
 - **Filtrage collaboratif / voisinage** : User-KNN, Item-KNN
 - **Factorisation matricielle** : SVD/ALS/MF (selon variantes disponibles)
 - **Bandits** : UCB, Thompson Sampling, LinUCB (selon registre)
-- **Learning-to-rank** : BPR / WARP / LambdaMART (variantes d?mo)
-- **Hybrides** : combinaisons contenu/collaboratif/popularit?
+- **Learning-to-rank** : BPR / WARP / LambdaMART (variantes démo)
+- **Hybrides** : combinaisons contenu/collaboratif/popularité
 
 ### Points importants
 
-- Les m?thodes propos?es au profil apprenant sont filtr?es (compatibilit? catalogue r?el).
-- Certaines m?thodes sont **admin/d?mo uniquement** (simulation ou mod?les entra?n?s).
-- Les m?thodes s?mantiques (`embeddings`, `embeddings_mmr`, `hybrid_content_mmr`) peuvent ?tre **indisponibles** si les d?pendances/mod?le ne sont pas install?s.
-- Les r?sultats de d?mo sont affich?s avec un avertissement "donn?es de d?monstration" dans l'interface admin/labo.
+- Les méthodes proposées au profil apprenant sont filtrées (compatibilité catalogue réel).
+- Certaines méthodes sont **admin/démo uniquement** (simulation ou modèles entraînés).
+- Les méthodes sémantiques (`embeddings`, `embeddings_mmr`, `hybrid_content_mmr`) peuvent être **indisponibles** si les dépendances/modèle ne sont pas installés.
+- Les résultats de démo sont affichés avec un avertissement "données de démonstration" dans l'interface admin/labo.
 
-Pour le d?tail complet (formules, entr?es, limites) : voir [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md).
-
----
-
-## ?valuation hors ligne
-
-L'application inclut une ?valuation hors ligne (d?mo) avec :
-
-- s?paration temporelle (train/test)
-- calcul de m?triques de ranking (ex. Precision@K, Recall@K, NDCG@K)
-- comparaison sur la m?me population / m?mes candidats (selon configuration de l'?valuation)
-
-L'?valuation est accessible depuis l'interface admin (onglet Algorithmes / panneau ?valuation).
-
-> Les r?sultats sont des r?sultats **de d?monstration** sur donn?es synth?tiques/seed?es (pas un benchmark production).
+Pour le détail complet (formules, entrées, limites) : voir [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md).
 
 ---
 
-## Pr?paration des mod?les (optionnel)
+## Évaluation hors ligne
 
-### Lister les mod?les entra?nables
+L'application inclut une évaluation hors ligne (démo) avec :
+
+- séparation temporelle (train/test)
+- calcul de métriques de ranking (ex. Precision@K, Recall@K, NDCG@K)
+- comparaison sur la même population / mêmes candidats (selon configuration de l'évaluation)
+
+L'évaluation est accessible depuis l'interface admin (onglet Algorithmes / panneau évaluation).
+
+> Les résultats sont des résultats **de démonstration** sur données synthétiques/seedées (pas un benchmark production).
+
+---
+
+## Préparation des modèles (optionnel)
+
+### Lister les modèles entraînables
 
 Depuis `backend/` :
 
@@ -352,16 +352,16 @@ Depuis `backend/` :
 ..\.venv\Scripts\python.exe -m app.train_models --list
 ```
 
-### Pr?parer tous les mod?les d?mo
+### Préparer tous les modèles démo
 
 ```powershell
 ..\.venv\Scripts\python.exe -m app.train_models --all
 ```
 
-### Mod?le s?mantique (optionnel)
+### Modèle sémantique (optionnel)
 
-Les m?thodes s?mantiques n?cessitent les d?pendances correspondantes (ex. `sentence-transformers`) et le t?l?chargement/pr?paration du mod?le.
-Sans cela, elles restent visibles comme indisponibles (?tat `not_installed` / erreur contr?l?e).
+Les méthodes sémantiques nécessitent les dépendances correspondantes (ex. `sentence-transformers`) et le téléchargement/préparation du modèle.
+Sans cela, elles restent visibles comme indisponibles (état `not_installed` / erreur contrôlée).
 
 ---
 
@@ -386,24 +386,24 @@ npm run build
 
 ---
 
-## API (aper?u)
+## API (aperçu)
 
 Quelques endpoints utiles :
 
 ### Public / auth
-- `GET /health` ? ?tat du service
-- `POST /auth/login` ? connexion
-- `POST /auth/logout` ? d?connexion
-- `GET /me` ? profil utilisateur courant
+- `GET /health` — état du service
+- `POST /auth/login` — connexion
+- `POST /auth/logout` — déconnexion
+- `GET /me` — profil utilisateur courant
 
 ### Catalogue / apprenant
 - `GET /courses`
 - `GET /resources`
 - `GET /resources/{id}`
 - `GET /recommendations?algorithm=...&limit=...`
-- `GET /algorithms` ? m?thodes visibles c?t? apprenant
-- `GET /algorithms/{id}` ? d?tail d?une m?thode (lecture)
-- `POST /algorithms/{id}/preview` ? essai de recommandation
+- `GET /algorithms` — méthodes visibles côté apprenant
+- `GET /algorithms/{id}` — détail d'une méthode (lecture)
+- `POST /algorithms/{id}/preview` — essai de recommandation
 
 ### Admin (auth admin requise)
 - `GET /admin/algorithms`
@@ -414,38 +414,38 @@ Quelques endpoints utiles :
 - `POST /admin/recommender-models/prepare`
 - routes de gestion cours/ressources/utilisateurs/interactions
 
-> La liste compl?te ?volue avec le projet ; se r?f?rer au code backend (`backend/app/main.py`, `backend/app/recommender_routes.py`).
+> La liste complète évolue avec le projet ; se référer au code backend (`backend/app/main.py`, `backend/app/recommender_routes.py`).
 
 ---
 
-## Donn?es, stockage et confidentialit?
+## Données, stockage et confidentialité
 
-- Base locale par d?faut : SQLite (`backend/learning.db` en local selon config).
-- Les m?dias de d?mo peuvent ?tre servis localement (`/demo-media`) ou via URLs externes de d?monstration.
-- Le suivi d'interactions (ouvertures, sessions vid?o, feedback) est enregistr? pour la d?mo/?valuation.
-- Ne pas committer de fichiers sensibles (`.env`, bases locales, dumps SQL contenant des donn?es r?elles).
+- Base locale par défaut : SQLite (`backend/learning.db` en local selon config).
+- Les médias de démo peuvent être servis localement (`/demo-media`) ou via URLs externes de démonstration.
+- Le suivi d'interactions (ouvertures, sessions vidéo, feedback) est enregistré pour la démo/évaluation.
+- Ne pas committer de fichiers sensibles (`.env`, bases locales, dumps SQL contenant des données réelles).
 
 ---
 
 ## Limites connues
 
-- Projet en mode **d?mo/pilote p?dagogique** (pas pr?t production).
-- Donn?es de d?monstration seed?es (pas un dataset r?el).
-- M?thodes s?mantiques non disponibles sans installation/pr?paration du mod?le.
-- Certaines m?thodes sont volontairement "d?mo only" (simulation / entra?nement sur donn?es de d?monstration).
-- Pas de suite E2E navigateur compl?te automatis?e dans ce d?p?t (tests backend + build frontend principalement).
+- Projet en mode **démo/pilote pédagogique** (pas prêt production).
+- Données de démonstration seedées (pas un dataset réel).
+- Méthodes sémantiques non disponibles sans installation/préparation du modèle.
+- Certaines méthodes sont volontairement "démo only" (simulation / entraînement sur données de démonstration).
+- Pas de suite E2E navigateur complète automatisée dans ce dépôt (tests backend + build frontend principalement).
 
 ---
 
 ## Documentation
 
-- [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md) ? catalogue et description des algorithmes
-- [`docs/DEMO.md`](docs/DEMO.md) ? script de d?monstration / v?rification
-- [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) ? notes de d?veloppement
-- [`docs/DEPLOYMENT_DOCKER.md`](docs/DEPLOYMENT_DOCKER.md) ? notes Docker
+- [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md) — catalogue et description des algorithmes
+- [`docs/DEMO.md`](docs/DEMO.md) — script de démonstration / vérification
+- [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — notes de développement
+- [`docs/DEPLOYMENT_DOCKER.md`](docs/DEPLOYMENT_DOCKER.md) — notes Docker
 
 ---
 
 ## Licence
 
-Aucune licence explicite n'est d?finie dans ce d?p?t pour le moment (ajouter un fichier `LICENSE` si n?cessaire).
+Aucune licence explicite n'est définie dans ce dépôt pour le moment (ajouter un fichier `LICENSE` si nécessaire).
